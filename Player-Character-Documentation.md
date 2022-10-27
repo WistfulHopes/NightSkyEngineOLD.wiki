@@ -82,7 +82,17 @@ This page will document all blueprint accessible properties and functions exclus
 
 **int32 ForwardAirDashMeterGain**: Amount of meter gained every frame when air dashing forward.
 
+**int32 MeterPercentOnHit**: Percent of meter gained depending on damage dealt. 
+
+**int32 MeterPercentOnHitGuard**: Percent of meter when your attack is blocked, depending on the damage value of the hit.
+
+**int32 MeterPercentOnReceivedHitGuard**: Percent of meter gained when blocking an attack, depending on the damage value of the hit.
+
+**int32 MeterPercentOnReceiveHit**: Percent of meter gained depending on received damage.
+
 **TArray<FString> ThrowLockCels**: An array of frames that can be used when being thrown.
+
+**int32 PlayerVal1 through PlayerVal8**: These are values that are not touched by the engine, except when the round ends, at which point they are reset to zero. As a result, they are free to be used in blueprints for any purpose, such as a counter or a timer.
 
 **APlayerCharacter* Enemy**: A read-only reference to the enemy player.
 
@@ -124,6 +134,8 @@ This page will document all blueprint accessible properties and functions exclus
 
 **void AddMeter(int Meter)**: Adds meter.
 
+**void SetMeterCooldownTimer(int Timer)**: Sets the duration for which meter gain will be lowered by 90%.
+
 **void SetActionFlags(EActionFlags ActionFlag)**: Sets standing/crouching/jumping.
 
 **void JumpToState(FString NewName)**: Forcibly sets state, even if the current state is the same.
@@ -152,7 +164,7 @@ This page will document all blueprint accessible properties and functions exclus
 
 **bool CheckInput(EInputCondition Input)**: Checks input condition.
 
-**bool CheckIsStunned()**: Checks if currently stunned.
+**bool CheckIsStunned()**: Checks if currently stunned (hitstun, blockstun, untech).
 
 **void AddAirJump(int32 NewAirJump)**: Adds the given number of air jumps to the current air jump count. Resets upon landing.
 
@@ -208,7 +220,7 @@ This page will document all blueprint accessible properties and functions exclus
 
 **void BattleHudVisibility(bool Visible)**: Toggles HUD visibility.
 
-**void SpaceInputBuffer()**: Adds a blank input as the newest input in the buffer.
+**void SpaceInputBuffer()**: Deprecated function, does nothing.
 
 **void AddBattleActor(FString InStateName, int32 PosXOffset, int32 PosYOffset)**: Adds a child battle actor with the given object state.
 
